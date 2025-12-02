@@ -2,26 +2,34 @@ Research_CFRP_JAXA🚀
 Congratulations on the acceptance of your paper in Frontiers in Materials! This is a significant achievement, especially given the innovative integration of FEM and Graph Neural Networks for aerospace applications.
 
 
-Defect Localization in Perforated CFRP Interstage Structures using FEM and GNN
-This repository contains the official PyTorch implementation of the research paper: "Development of Defect Localization Method for Perforated Carbon-fiber-reinforced Plastic Specimens Using Finite Element Method and Graph Neural Network."
+# Defect Localization in Perforated CFRP Interstage Structures using FEM and GNN
 
-This work has been accepted for publication in Frontiers in Materials (Section: Computational Materials Science).
+[![Publication](https://img.shields.io/badge/Journal-Frontiers%20in%20Materials-red)](https://www.frontiersin.org/journals/materials)
+[![Status](https://img.shields.io/badge/Status-Accepted-success)]()
+[![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![PyTorch](https://img.shields.io/badge/PyTorch-2.0+-ee4c2c.svg)](https://pytorch.org/)
+[![PyG](https://img.shields.io/badge/PyG-PyTorch%20Geometric-3C2179.svg)](https://pytorch-geometric.readthedocs.io/)
 
-📝 Abstract
-Carbon-fiber-reinforced plastic (CFRP) is indispensable in aerospace structures, such as rocket interstages, due to its high specific stiffness. However, defects like delamination can compromise structural integrity. This study proposes a novel 3D defect localization method that integrates Graph Neural Networks (GNN) with Finite Element Method (FEM) simulations.
+This repository contains the official PyTorch implementation of the research paper: **"Development of Defect Localization Method for Perforated Carbon-fiber-reinforced Plastic Specimens Using Finite Element Method and Graph Neural Network."**
 
-Specifically, the model utilizes the Distribution of the Sum of Principal Stresses on the Surface (DSPSS)—a parameter measurable via infrared stress imaging—to predict the 3D location of internal defects. By modeling the CFRP mesh topology as a graph and utilizing a Graph Attention Network (GAT), the proposed method achieves robust localization of defects (macro-averaged F1-score of 61%) in complex perforated structures, predicting both planar positions and depth layers even under simulated experimental noise.
+[cite_start]This work has been accepted for publication in **Frontiers in Materials** (Section: Computational Materials Science) [cite: 4545-4550].
 
-🚀 Key Features
-Graph Attention Network (GATv2): Uses a dual-head GAT architecture to process irregular FEM meshes directly.
+## 📝 Abstract
 
-Physics-Informed Input: Utilizes DSPSS (Sum of Principal Stresses) as the primary feature, bridging the gap between numerical analysis and infrared thermography experiments.
+Carbon-fiber-reinforced plastic (CFRP) is indispensable in aerospace structures, such as rocket interstages, due to its high specific stiffness. However, defects like delamination can compromise structural integrity. [cite_start]This study proposes a novel **3D defect localization method** that integrates **Graph Neural Networks (GNN)** with **Finite Element Method (FEM)** simulations[cite: 4552].
 
-Noise Robustness: The training pipeline includes noise injection (simulating experimental thermal noise) to ensure the model generalizes well to real-world measurement conditions.
+[cite_start]Specifically, the model utilizes the **Distribution of the Sum of Principal Stresses on the Surface (DSPSS)**—a parameter measurable via infrared stress imaging—to predict the 3D location of internal defects[cite: 4553]. [cite_start]By modeling the CFRP mesh topology as a graph and utilizing a **Graph Attention Network (GAT)**, the proposed method achieves robust localization of defects (macro-averaged F1-score of 61%) in complex perforated structures, predicting both planar positions and depth layers even under simulated experimental noise [cite: 4555-4556].
 
-Ordinal Focal Loss: Implements a custom loss function to handle class imbalance (defect vs. non-defect nodes) and the ordinal nature of depth layer prediction.
+## 🚀 Key Features
 
-📂 Repository Structure
+* **Graph Attention Network (GATv2):** Uses a dual-head GAT architecture (`DualHeadGATv2`) to process irregular FEM meshes directly.
+* [cite_start]**Physics-Informed Input:** Utilizes DSPSS (Sum of Principal Stresses) as the primary feature, bridging the gap between numerical analysis and infrared thermography experiments[cite: 4553].
+* **Noise Robustness:** The training pipeline includes noise injection (simulating experimental thermal noise) to ensure the model generalizes well to real-world measurement conditions.
+* **Ordinal Focal Loss:** Implements a custom loss function (`OrdinalFocalLoss`) to handle class imbalance (defect vs. non-defect nodes) and the ordinal nature of depth layer prediction.
+
+## 📂 Repository Structure
+
+```text
 .
 ├── code/
 │   └── GNN_noise_each_0913_all.py   # Main training and evaluation script
@@ -30,6 +38,8 @@ Ordinal Focal Loss: Implements a custom loss function to handle class imbalance 
 ├── results/                         # Output logs, confusion matrices, and TensorBoard logs
 ├── requirements.txt                 # Python dependencies
 └── README.md
+
+
 🛠️ Installation
 1. Prerequisites
 Ensure you have Python 3.8+ and CUDA-enabled GPU.
@@ -84,10 +94,6 @@ Confusion Matrices: Visualizing classification performance across 19 classes (18
 
 TensorBoard Logs: For interactive visualization of training metrics and predicted stress maps.
 
-📚 Citation
-If you use this code or find our research helpful, please cite our paper:
-
-Code snippet
 @article{Nishioka2025CFRP,
   title={Development of Defect Localization Method for Perforated Carbon-fiber-reinforced Plastic Specimens Using Finite Element Method and Graph Neural Network},
   author={Nishioka, Keisuke and Kojima, Yuta and Saito, Toshiya and Kawakami, Kosuke and Washiya, Masahito and Muramatsu, Mayu},
@@ -97,6 +103,8 @@ Code snippet
   note={Manuscript ID: 1652484},
   publisher={Frontiers Media S.A.}
 }
+
+
 👥 Authors & Affiliations
 Keisuke Nishioka (1)
 
